@@ -16,6 +16,7 @@ export default function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // Admin Access Logic
     if (user.email === "admin@gmail.com" && user.pass === "admin") {
       localStorage.setItem("Role", "Admin");
       localStorage.setItem(
@@ -26,8 +27,8 @@ export default function Login() {
       return;
     }
 
+    // User Access Logic
     const users = JSON.parse(localStorage.getItem("User") || "[]");
-
     const exist = users.find(
       (u) => u.email === user.email && u.pass === user.pass
     );
@@ -48,39 +49,46 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      <div className="auth-hero">
-        <h1>Welcome Back</h1>
-        <p>Login to continue shopping premium products</p>
+      {/* BACKGROUND REFRACTION BLOBS */}
+      <div className="blob-container">
+        <div className="blob blob-blue"></div>
+        <div className="blob blob-pink"></div>
+        <div className="blob blob-purple"></div>
       </div>
 
-      <div className="auth-box">
+      {/* CENTERED GLASS FORM CARD */}
+      <div className="auth-box glass-card">
         <h2>Login</h2>
+        <p className="subtitle">Welcome back! Please enter your details.</p>
 
         <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={user.email}
-            onChange={handleChange}
-            required
-          />
+          <div className="input-group">
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={user.email}
+              onChange={handleChange}
+              required
+            />
+            <input
+              type="password"
+              name="pass"
+              placeholder="Password"
+              value={user.pass}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-          <input
-            type="password"
-            name="pass"
-            placeholder="Password"
-            value={user.pass}
-            onChange={handleChange}
-            required
-          />
+          {error && <p className="error-msg">{error}</p>}
 
-          {error && <p className="error">{error}</p>}
-
-          <button type="submit">Login</button>
+          <button type="submit" className="ios-btn">
+            Login
+          </button>
         </form>
 
-        <p className="switch">
+        <p className="switch-text">
           Don’t have an account?{" "}
           <span onClick={() => navigate("/register")}>Register</span>
         </p>
