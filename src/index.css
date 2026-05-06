@@ -1,0 +1,83 @@
+/* ================= ROOT (PREMIUM DESIGN SYSTEM) ================= */
+:root {
+  --primary: #6C5CE7;
+  --secondary: #FD79A8;
+  --accent: #00B894;
+
+  --bg-main: #0F172A;
+  --bg-soft: #111827;
+  --card-bg: #1F2937;
+
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+/* ================= RESET ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0F172A, #020617);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= GLOBAL ELEMENTS ================= */
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* ================= LINKS ================= */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.2s ease;
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+}
+
+/* ================= SELECTION ================= */
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ================= UTILITIES ================= */
+.text-center {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ================= GLOBAL TRANSITIONS ================= */
+* {
+  transition: all 0.2s ease;
+}

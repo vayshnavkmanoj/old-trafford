@@ -1,0 +1,123 @@
+/* ================= BASE NAVBAR ================= */
+.common-navbar {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  /* Increased horizontal padding to 40px for a cleaner corner look */
+  padding: 15px 40px; 
+  position: relative;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Removed max-width and margin: auto to allow full-width expansion */
+  width: 100%; 
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ================= BRANDING ================= */
+.brand {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+/* ================= DESKTOP LINKS ================= */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-actions a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.nav-actions a:hover {
+  color: var(--primary);
+}
+
+.nav-actions .btn-login,
+.nav-actions .btn-register {
+  padding: 8px 20px;
+  border-radius: 8px;
+}
+
+.nav-actions .btn-login {
+  border: 1px solid var(--border);
+}
+
+.nav-actions .btn-register {
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  color: white;
+  border: none;
+}
+
+/* ================= MOBILE BUTTON (3 LINES) ================= */
+.mobile-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ================= MOBILE DROPDOWN MENU ================= */
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+
+.mobile-menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+/* ================= RESPONSIVE BEHAVIOR ================= */
+@media (max-width: 768px) {
+  /* Reduce padding on mobile so it doesn't waste space */
+  .common-navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+  
+  .mobile-btn {
+    display: block;
+  }
+}

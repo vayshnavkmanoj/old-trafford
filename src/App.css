@@ -1,0 +1,191 @@
+/* ================= ROOT (PREMIUM THEME) ================= */
+:root {
+  --primary: #6C5CE7;
+  --secondary: #FD79A8;
+  --accent: #00B894;
+
+  --bg-main: #0F172A;
+  --bg-card: #111827;
+
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+
+  --border: rgba(255,255,255,0.08);
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= GLOBAL ================= */
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 32px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= PRODUCT GRID ================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 columns */
+  gap: 20px;
+  max-width: 800px; /* Keeps the cards from stretching too wide */
+  margin: 0 auto;   /* Centers the grid nicely */
+}
+
+.product-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  transition: 0.3s;
+  border: 1px solid var(--border);
+  
+  /* Flexbox rules to force bottom-alignment of buttons */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.price {
+  color: #FDCB6E;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.stock {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Forces the button to the bottom of the flex card */
+.product-card .btn {
+  margin-top: auto !important; 
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(45deg, #FF4D6D, var(--secondary));
+  color: white;
+}
+
+.btn-success {
+  background: linear-gradient(45deg, var(--accent), #00CEC9);
+  color: white;
+}
+
+/* ================= FORM ================= */
+.form-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #111827;
+  color: white;
+}
+
+input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* ================= TABLE ================= */
+.table-responsive {
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: rgba(255,255,255,0.05);
+}
+
+td, th {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ================= NAVBAR BASE ================= */
+.navbar {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+  color: var(--text-muted);
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+/* ================= MOBILE ================= */
+.mobile-menu {
+  background: var(--bg-card);
+}
