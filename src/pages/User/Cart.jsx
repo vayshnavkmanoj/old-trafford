@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import "./Cart.css";
+import "./cart.css";
 
 const generateId = () =>
   Date.now().toString() + Math.floor(Math.random() * 1000);
